@@ -1,0 +1,46 @@
+{
+  "name": "il-erp-kernel",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Headless Israeli-Tax-Authority-compliant double-entry accounting & ERP kernel (API + MCP-first)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start:gateway": "tsx src/bin/gateway.ts",
+    "start:mcp": "tsx src/bin/mcp.ts",
+    "start:worker": "tsx src/bin/worker.ts",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "test": "vitest run",
+    "test:ring1": "vitest run tests/ring1",
+    "test:ring2": "vitest run tests/ring2",
+    "test:ring3": "vitest run tests/ring3",
+    "test:ring4": "vitest run tests/ring4",
+    "demo-seed": "tsx scripts/generate-reg-demo-seed.ts",
+    "backup:quarterly": "tsx scripts/run-quarterly-backups.ts",
+    "compliance:verify": "npm run typecheck && npm test && npm run demo-seed"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "asn1js": "3.0.10",
+    "fflate": "^0.8.2",
+    "pg": "^8.13.1",
+    "pkijs": "3.4.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "license": "AGPL-3.0-only",
+  "homepage": "https://assafch.github.io/il-erp-kernel/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/assafch/il-erp-kernel.git"
+  }
+}

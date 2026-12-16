@@ -1,0 +1,11 @@
+{
+  "name": "@il-erp/console",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Audit console (Hebrew RTL, server-rendered, node:http). Uses the kernel's gateway; no dependencies of its own.",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

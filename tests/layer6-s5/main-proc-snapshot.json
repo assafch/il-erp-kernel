@@ -1,0 +1,264 @@
+{
+ "_source": "pg_proc on a fresh full migrate of main (0001-0299, c0c04fc; S5 bodies unchanged in 86c977f), before 0340-0342; ACL items sorted",
+ "functions": {
+  "ledger.jcs(jsonb)": {
+   "owner": "il_erp_guard",
+   "security_definer": false,
+   "volatility": "i",
+   "config": "{search_path=pg_catalog}",
+   "acl": "{il_erp_backup_verifier=X/il_erp_guard,il_erp_break_glass_admin=X/il_erp_guard,il_erp_break_glass=X/il_erp_guard,il_erp_cdr_worker=X/il_erp_guard,il_erp_cpa_auditor=X/il_erp_guard,il_erp_gateway=X/il_erp_guard,il_erp_guard=X/il_erp_guard,il_erp_owner=X/il_erp_guard,il_erp_preview=X/il_erp_guard,il_erp_retention_worker=X/il_erp_guard,il_erp_security_officer=X/il_erp_guard,il_erp_security_writer=X/il_erp_guard,il_erp_shaam_worker=X/il_erp_guard,il_erp_siem_exporter=X/il_erp_guard,il_erp_sig_verifier=X/il_erp_guard,il_erp_tier1_ro=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard,il_erp_treasury_worker=X/il_erp_guard,il_erp_vendor_admin=X/il_erp_guard,il_erp_webhook_worker=X/il_erp_guard,il_erp_worker=X/il_erp_guard}"
+  },
+  "ledger.jcs_sha256(jsonb)": {
+   "owner": "il_erp_guard",
+   "security_definer": false,
+   "volatility": "i",
+   "config": "{\"search_path=pg_catalog, public\"}",
+   "acl": "{il_erp_backup_verifier=X/il_erp_guard,il_erp_break_glass_admin=X/il_erp_guard,il_erp_break_glass=X/il_erp_guard,il_erp_cdr_worker=X/il_erp_guard,il_erp_cpa_auditor=X/il_erp_guard,il_erp_gateway=X/il_erp_guard,il_erp_guard=X/il_erp_guard,il_erp_owner=X/il_erp_guard,il_erp_preview=X/il_erp_guard,il_erp_retention_worker=X/il_erp_guard,il_erp_security_officer=X/il_erp_guard,il_erp_security_writer=X/il_erp_guard,il_erp_shaam_worker=X/il_erp_guard,il_erp_siem_exporter=X/il_erp_guard,il_erp_sig_verifier=X/il_erp_guard,il_erp_tier1_ro=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard,il_erp_treasury_worker=X/il_erp_guard,il_erp_vendor_admin=X/il_erp_guard,il_erp_webhook_worker=X/il_erp_guard,il_erp_worker=X/il_erp_guard}"
+  },
+  "ledger.l5_current_context()": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "s",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_backup_verifier=X/il_erp_guard,il_erp_break_glass_admin=X/il_erp_guard,il_erp_break_glass=X/il_erp_guard,il_erp_cdr_worker=X/il_erp_guard,il_erp_cpa_auditor=X/il_erp_guard,il_erp_gateway=X/il_erp_guard,il_erp_guard=X/il_erp_guard,il_erp_owner=X/il_erp_guard,il_erp_preview=X/il_erp_guard,il_erp_retention_worker=X/il_erp_guard,il_erp_security_officer=X/il_erp_guard,il_erp_security_writer=X/il_erp_guard,il_erp_shaam_worker=X/il_erp_guard,il_erp_siem_exporter=X/il_erp_guard,il_erp_sig_verifier=X/il_erp_guard,il_erp_tier1_ro=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard,il_erp_treasury_worker=X/il_erp_guard,il_erp_vendor_admin=X/il_erp_guard,il_erp_webhook_worker=X/il_erp_guard,il_erp_worker=X/il_erp_guard}"
+  },
+  "ledger.l5_ctx()": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "s",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_backup_verifier=X/il_erp_guard,il_erp_break_glass_admin=X/il_erp_guard,il_erp_break_glass=X/il_erp_guard,il_erp_cdr_worker=X/il_erp_guard,il_erp_cpa_auditor=X/il_erp_guard,il_erp_gateway=X/il_erp_guard,il_erp_guard=X/il_erp_guard,il_erp_owner=X/il_erp_guard,il_erp_preview=X/il_erp_guard,il_erp_retention_worker=X/il_erp_guard,il_erp_security_officer=X/il_erp_guard,il_erp_security_writer=X/il_erp_guard,il_erp_shaam_worker=X/il_erp_guard,il_erp_siem_exporter=X/il_erp_guard,il_erp_sig_verifier=X/il_erp_guard,il_erp_tier1_ro=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard,il_erp_treasury_worker=X/il_erp_guard,il_erp_vendor_admin=X/il_erp_guard,il_erp_webhook_worker=X/il_erp_guard,il_erp_worker=X/il_erp_guard}"
+  },
+  "ledger.authenticate_api_key(text,bytea)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_gateway=X/il_erp_guard,il_erp_guard=X/il_erp_guard}"
+  },
+  "ledger.idem_acquire(character varying,text,text,bytea)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_gateway=X/il_erp_guard,il_erp_guard=X/il_erp_guard}"
+  },
+  "ledger.idem_complete(character varying,text,smallint,jsonb,uuid)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_gateway=X/il_erp_guard,il_erp_guard=X/il_erp_guard}"
+  },
+  "ledger.idem_release(character varying)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_gateway=X/il_erp_guard,il_erp_guard=X/il_erp_guard}"
+  },
+  "ledger._l5_require_tier(ledger.request_context,text[])": {
+   "owner": "il_erp_guard",
+   "security_definer": false,
+   "volatility": "i",
+   "config": "{search_path=pg_catalog}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.l5_ap_inbox_match(uuid,uuid,jsonb)": {
+   "owner": "il_erp_guard",
+   "security_definer": false,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger._l5_set_draft_totals(uuid,uuid,bigint,bigint)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.preview_ap_inbox_booking(uuid)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, public, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_preview=X/il_erp_guard}"
+  },
+  "ledger.commit_ap_inbox_booking(uuid,uuid,bigint)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.l5_ap_inbox_get(uuid)": {
+   "owner": "il_erp_guard",
+   "security_definer": false,
+   "volatility": "s",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_cpa_auditor=X/il_erp_guard,il_erp_guard=X/il_erp_guard,il_erp_tier1_ro=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.l5_ap_inbox_list(text,integer)": {
+   "owner": "il_erp_guard",
+   "security_definer": false,
+   "volatility": "s",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_cpa_auditor=X/il_erp_guard,il_erp_guard=X/il_erp_guard,il_erp_tier1_ro=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.l5_grni_unbilled(uuid)": {
+   "owner": "il_erp_guard",
+   "security_definer": false,
+   "volatility": "s",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_cpa_auditor=X/il_erp_guard,il_erp_guard=X/il_erp_guard,il_erp_tier1_ro=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.l5_preview_get(uuid)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "s",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_cpa_auditor=X/il_erp_guard,il_erp_guard=X/il_erp_guard,il_erp_tier1_ro=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.l5_put_resource_metadata(text,uuid,jsonb)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.append_tenant_statutory_notice(uuid,text,date,text,text,text,date)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, public, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.upsert_tenant_accessibility_settings(uuid,text,text,text,date,text[],text,text)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, public, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.webhook_registration_payload_sha256(text,text[])": {
+   "owner": "il_erp_owner",
+   "security_definer": false,
+   "volatility": "i",
+   "config": "{\"search_path=pg_catalog, public, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_owner,il_erp_owner=X/il_erp_owner,il_erp_tier3_post=X/il_erp_owner}"
+  },
+  "ledger.register_webhook_endpoint(uuid,text,text[],uuid,bytea,integer)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, public, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.set_webhook_endpoint_active(uuid,uuid,boolean)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, public, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.rotate_webhook_endpoint_secret(uuid,uuid,bytea,integer,integer)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, public, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger._l5_ar_norm(text)": {
+   "owner": "il_erp_guard",
+   "security_definer": false,
+   "volatility": "i",
+   "config": "{search_path=pg_catalog}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger._l5_ar_receipt_bank_gl(uuid,text,date)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "s",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger._l5_ar_draft_fee_entry(uuid)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.l5_ar_payment_match(uuid,uuid,jsonb)": {
+   "owner": "il_erp_guard",
+   "security_definer": false,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.preview_ar_payment_match(uuid)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, public, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_preview=X/il_erp_guard}"
+  },
+  "ledger.commit_ar_payment_match(uuid,uuid,uuid,bigint)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.l5_ar_bank_credits_list(integer)": {
+   "owner": "il_erp_guard",
+   "security_definer": false,
+   "volatility": "s",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_cpa_auditor=X/il_erp_guard,il_erp_guard=X/il_erp_guard,il_erp_tier1_ro=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.l5_ar_open_items(uuid)": {
+   "owner": "il_erp_guard",
+   "security_definer": false,
+   "volatility": "s",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_cpa_auditor=X/il_erp_guard,il_erp_guard=X/il_erp_guard,il_erp_tier1_ro=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.l5_ar_payment_match_get(uuid)": {
+   "owner": "il_erp_guard",
+   "security_definer": false,
+   "volatility": "s",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_cpa_auditor=X/il_erp_guard,il_erp_guard=X/il_erp_guard,il_erp_tier1_ro=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.cpa_report_gate(text)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "s",
+   "config": "{\"search_path=pg_catalog, ledger\"}",
+   "acl": "{il_erp_cpa_auditor=X/il_erp_guard,il_erp_guard=X/il_erp_guard,il_erp_tier1_ro=X/il_erp_guard,il_erp_tier2_draft=X/il_erp_guard,il_erp_tier2_issue=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.post_loan_drawdown(uuid,uuid,date,bigint,bigint,bigint,integer)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, public, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  },
+  "ledger.loan_drawdown_preview(uuid,date,bigint,bigint,bigint,integer)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, public, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_preview=X/il_erp_guard}"
+  },
+  "ledger.post_loan_drawdown(uuid,uuid,date,bigint,bigint,bigint,integer,uuid)": {
+   "owner": "il_erp_guard",
+   "security_definer": true,
+   "volatility": "v",
+   "config": "{\"search_path=pg_catalog, public, ledger\"}",
+   "acl": "{il_erp_guard=X/il_erp_guard,il_erp_tier3_post=X/il_erp_guard}"
+  }
+ }
+}

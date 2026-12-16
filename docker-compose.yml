@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: il-erp-kernel-pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: il_erp_dev_password
+      POSTGRES_DB: il_erp_kernel
+      TZ: Asia/Jerusalem
+      PGTZ: Asia/Jerusalem
+    ports:
+      - "5439:5432"
+    command:
+      - "postgres"
+      - "-c"
+      - "timezone=Asia/Jerusalem"
+      - "-c"
+      - "log_min_duration_statement=500"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d il_erp_kernel"]
+      interval: 2s
+      timeout: 3s
+      retries: 15

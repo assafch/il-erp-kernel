@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>il-erp-kernel — Open-Source Headless Israeli ERP &amp; Accounting Kernel (API + MCP)</title>
+  <meta name="description" content="Open-source Headless Israeli ERP & double-entry accounting kernel (AGPL-3.0). API + MCP-first PostgreSQL engine for Open Format 1.31, PCN874, SHAAM Israel Invoices v2, Form 856, and PAdES e-signing. קרנל הנהלת חשבונות ו-ERP ישראלי בקוד פתוח." />
+  <meta name="keywords" content="Israeli ERP, Headless ERP, Open Source Accounting Israel, Open Format 1.31, מבנה אחיד 1.31, PCN874, SHAAM Israel Invoices, חשבוניות ישראל, Form 856, טופס 856, MCP Server, PostgreSQL RLS, Double Entry Ledger, הנהלת חשבונות כפולה קוד פתוח" />
+  <meta name="author" content="il-erp-kernel contributors" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://assafch.github.io/il-erp-kernel/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://assafch.github.io/il-erp-kernel/" />
+  <meta property="og:title" content="il-erp-kernel — Headless Israeli ERP &amp; Accounting Kernel (API + MCP)" />
+  <meta property="og:description" content="PostgreSQL + TypeScript double-entry accounting kernel built for Israeli Tax Authority specs (Open Format 1.31, PCN874, SHAAM v2, Form 856, PAdES). Try the live simulator." />
+  <meta property="og:image" content="https://assafch.github.io/il-erp-kernel/og-image.svg" />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="il-erp-kernel — Open-Source Headless Israeli ERP Kernel" />
+  <meta name="twitter:description" content="API + MCP-first double-entry accounting kernel for Open Format 1.31, PCN874, SHAAM v2 &amp; PAdES. Interactive browser simulator." />
+  <meta name="twitter:image" content="https://assafch.github.io/il-erp-kernel/og-image.svg" />
+
+  <!-- Fonts: 2 purposeful families (Heebo for Hebrew+Latin sans, JetBrains Mono for statutory code/records) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data (JSON-LD) for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "il-erp-kernel",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Accounting & ERP Kernel",
+        "operatingSystem": "Linux, macOS, Docker, PostgreSQL 16+",
+        "softwareVersion": "0.1.0",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.en.html",
+        "url": "https://assafch.github.io/il-erp-kernel/",
+        "codeRepository": "https://github.com/assafch/il-erp-kernel",
+        "programmingLanguage": ["TypeScript", "SQL", "PL/pgSQL"],
+        "description": "Open-source headless Israeli double-entry accounting and ERP kernel engineered for Israeli Tax Authority compliance specs including Open Format 1.31, PCN874, SHAAM Israel Invoices API v2, Form 856, and PAdES e-signing.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "ILS"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is il-erp-kernel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "il-erp-kernel is an open-source (AGPL-3.0), headless, API + MCP-first double-entry accounting and ERP kernel built on PostgreSQL and TypeScript for Israeli statutory bookkeeping specifications."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Israeli Tax Authority formats are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The kernel includes byte-level serializers and engines for Open Format 1.31 (INI.TXT / BKMVDATA.TXT in ISO-8859-8-i), PCN874 monthly VAT reports, SHAAM Israel Invoices API v2 allocation sagas, Form 856/857 withholding tax, System 1000, and PAdES electronic signatures."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is il-erp-kernel registered with the Israel Tax Authority?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The open-source repository is provided AS-IS under AGPL-3.0 and is not currently registered as a commercial bookkeeping software with the Israel Tax Authority."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #eef2f6;
+      --ink: #0b1320;
+      --muted: #475569;
+      --border: #d8e0ea;
+      --accent: #0d6e6e;
+      --accent-hover: #0a5858;
+      --accent-soft: #e6f4f3;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --font-sans: 'Heebo', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --text-heading: clamp(1.75rem, 2.5vw, 2.15rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --radius: 12px;
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 248, 250, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .site-header.scrolled {
+      border-bottom-color: var(--border);
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .btn:hover { background: var(--surface-alt); text-decoration: none; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    /* Hero + Immediate Workbench */
+    .hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 3.2rem 1.25rem 2rem;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+    .hero h1 {
+      margin: 0 auto 1rem;
+      max-width: 18ch;
+      font-size: clamp(2.6rem, 5.8vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+    .hero p {
+      margin: 0 auto 1.6rem;
+      max-width: 58ch;
+      color: var(--muted);
+    }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Interactive Workbench */
+    .workbench {
+      max-width: var(--max-w);
+      margin: 0 auto 4.5rem;
+      padding: 0 1.25rem;
+    }
+    .wb-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px -24px rgba(11, 19, 32, 0.18);
+      overflow: hidden;
+    }
+    .wb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      background: var(--ink);
+      color: #f8fafc;
+      font-size: var(--text-sm);
+    }
+    .wb-bar-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+    }
+    .dot-live {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.22);
+    }
+    .wb-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      min-height: 470px;
+    }
+    .wb-controls {
+      padding: 1.4rem;
+      border-inline-end: 1px solid var(--border);
+      background: #fbfcfd;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      text-align: start;
+    }
+    .field label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .field select, .field input {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+    }
+    .field input:focus, .field select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .wb-output {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      text-align: start;
+    }
+    .status-banner {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border: 1px solid transparent;
+    }
+    .status-ok { background: var(--ok-soft); color: var(--ok); border-color: #bbf7d0; }
+    .status-warn { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+    .status-danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+    }
+    .kpi-label {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin-top: 0.15rem;
+    }
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.4rem 0.85rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #b7e1de;
+    }
+    .code-pane {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      white-space: pre;
+      margin: 0;
+    }
+
+    /* Sections */
+    .section {
+      max-width: var(--max-w);
+      margin: 0 auto 4.5rem;
+      padding: 0 1.25rem;
+    }
+    .section-head {
+      margin-bottom: 1.75rem;
+      max-width: 65ch;
+    }
+    .section-head h2 {
+      margin: 0 0 0.5rem;
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Rings Architecture Explorer */
+    .rings-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .ring-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .ring-btn {
+      text-align: start;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .ring-btn:hover { border-color: var(--accent); }
+    .ring-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .ring-btn strong { display: block; color: var(--ink); font-size: var(--text-body); }
+    .ring-btn span { color: var(--muted); font-size: var(--text-sm); }
+    .ring-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+    }
+    .ring-detail h3 { margin: 0 0 0.5rem; font-size: 1.25rem; font-weight: 800; }
+    .ring-detail p { margin: 0 0 1rem; color: var(--muted); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .pill {
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+
+    /* Compliance Matrix */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .inv-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+    }
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .inv-id {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Quickstart + License Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.25rem;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .panel h3 { margin: 0 0 0.65rem; font-size: 1.15rem; font-weight: 800; }
+    .panel p { margin: 0 0 1rem; color: var(--muted); }
+
+    .disclaimer-box {
+      background: var(--warn-soft);
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 1.15rem 1.3rem;
+      color: #78350f;
+      font-size: var(--text-sm);
+    }
+    .disclaimer-box strong { color: #451a03; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: var(--text-sm);
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .wb-grid, .rings-layout, .split-grid { grid-template-columns: 1fr; }
+      .wb-controls { border-inline-end: none; border-bottom: 1px solid var(--border); }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">IL</span>
+        <span>il-erp-kernel</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#simulator" data-i18n="nav_sim">סימולטור חי</a>
+        <a href="#architecture" data-i18n="nav_arch">ארכיטקטורה</a>
+        <a href="#compliance" data-i18n="nav_comp">אינווריאנטים</a>
+        <a href="#quickstart" data-i18n="nav_quick">התקנה ורישיון</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn" id="langToggle" type="button" aria-label="Switch Language">EN</button>
+        <a class="btn btn-primary" href="https://github.com/assafch/il-erp-kernel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-eyebrow" data-i18n="hero_eyebrow">AGPL-3.0 · 280 PostgreSQL Migrations · API + MCP-First</div>
+      <h1 data-i18n="hero_h1">קרנל ERP והנהלת חשבונות ישראלי בקוד פתוח</h1>
+      <p data-i18n="hero_sub">
+        בנו ממשקי UI וסוכני AI מעל ליבת PostgreSQL קשיחה שעומדת במפרטי רשות המסים 2026: מבנה אחיד 1.31, PCN874, חשבוניות ישראל (שע"מ v2), טופס 856 וחתימה אלקטרונית.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#simulator" data-i18n="cta_sim">נסו את הסימולטור החי</a>
+        <a class="btn" href="https://github.com/assafch/il-erp-kernel" target="_blank" rel="noopener" data-i18n="cta_repo">צפייה בקוד ב-GitHub</a>
+      </div>
+    </section>
+
+    <!-- Live Interactive Simulator -->
+    <section class="workbench" id="simulator" aria-labelledby="simTitle">
+      <div class="wb-shell">
+        <div class="wb-bar">
+          <div class="wb-bar-title">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span id="simTitle" data-i18n="wb_title">סימולטור קרנל חי — הפקת מסמך, סאגת שע"מ ומבנה אחיד 1.31</span>
+          </div>
+          <span style="font-family: var(--font-mono); color: #94a3b8;">BIGINT agorot · 18% VAT · Zero-Trust UI</span>
+        </div>
+        <div class="wb-grid">
+          <form class="wb-controls" id="simForm">
+            <div class="field">
+              <label for="docType" data-i18n="lbl_doctype">סוג מסמך (קוד רשות המסים)</label>
+              <select id="docType">
+                <option value="305">305 — חשבונית מס (Tax Invoice)</option>
+                <option value="320">320 — חשבונית מס / קבלה (Invoice-Receipt)</option>
+                <option value="330">330 — חשבונית זיכוי (Credit Note)</option>
+                <option value="400">400 — קבלה (Receipt)</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="netAmount" data-i18n="lbl_net">סכום לפני מע"מ (₪)</label>
+                <input id="netAmount" type="number" min="1" step="0.01" value="6200" />
+              </div>
+              <div class="field">
+                <label for="customerVat" data-i18n="lbl_vatid">ח.פ. / ע.מ. לקוח</label>
+                <input id="customerVat" type="text" value="515999881" maxlength="9" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="payMethod" data-i18n="lbl_pay">אמצעי תשלום</label>
+              <select id="payMethod">
+                <option value="WIRE">העברה בנקאית (Bank Transfer)</option>
+                <option value="CARD">כרטיס אשראי (Credit Card)</option>
+                <option value="CASH">מזומן (Cash — מפעיל מגן סעיף 18ב(ד))</option>
+                <option value="CHEQUE">שיק סחיר (Negotiable Check)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="signMode" data-i18n="lbl_sign">מצב חתימה אלקטרונית</label>
+              <select id="signMode">
+                <option value="SECURE_ONLY">SECURE_ONLY (חתימה מאובטחת)</option>
+                <option value="CERTIFIED">CERTIFIED (חתימה מאושרת)</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit" data-i18n="btn_issue">הפק מסמך בקרנל (POST /v1/documents)</button>
+            <div style="font-size: var(--text-sm); color: var(--muted);" data-i18n="sim_hint">
+              טיפ: נסו סכום מעל 5,000 ₪ להפעלת הקצאת שע"מ, או בחרו "מזומן" במצב SECURE_ONLY לבדיקת חסימת סעיף 18ב(ד).
+            </div>
+          </form>
+
+          <div class="wb-output">
+            <div class="status-banner status-ok" id="statusBanner"></div>
+
+            <div class="kpi-strip">
+              <div class="kpi">
+                <div class="kpi-label" data-i18n="kpi_num">מספר עוקב</div>
+                <div class="kpi-val" id="kpiDocNo" style="font-family: var(--font-mono);">—</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label" data-i18n="kpi_agorot">סה"כ באגורות (BIGINT)</div>
+                <div class="kpi-val" id="kpiAgorot" style="font-family: var(--font-mono);">—</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label" data-i18n="kpi_vat">מע"מ (18%)</div>
+                <div class="kpi-val" id="kpiVat">—</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label" data-i18n="kpi_shaam">מספר הקצאה (שע"מ)</div>
+                <div class="kpi-val" id="kpiShaam" style="font-family: var(--font-mono);">—</div>
+              </div>
+            </div>
+
+            <div class="tabs" role="tablist">
+              <button class="tab-btn active" type="button" data-tab="gl" data-i18n="tab_gl">פקודת יומן (Double-Entry GL)</button>
+              <button class="tab-btn" type="button" data-tab="of131" data-i18n="tab_131">מבנה אחיד 1.31</button>
+              <button class="tab-btn" type="button" data-tab="pcn874" data-i18n="tab_pcn">שורת PCN874</button>
+              <button class="tab-btn" type="button" data-tab="mcp" data-i18n="tab_mcp">MCP Tool Call</button>
+            </div>
+            <pre class="code-pane" id="codeOutput"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Rings -->
+    <section class="section" id="architecture">
+      <div class="section-head">
+        <h2 data-i18n="arch_h2">ארכיטקטורת 6 שכבות — מליבת ה-PostgreSQL ועד סוכני AI</h2>
+        <p data-i18n="arch_sub">
+          הקרנל מפריד פיזית בין טבלאות טיוטה לטבלאות קבועות מוגנות טריגרים, ואוכף בידוד לקוחות מלא באמצעות Row-Level Security.
+        </p>
+      </div>
+      <div class="rings-layout">
+        <div class="ring-list" id="ringList"></div>
+        <div class="ring-detail" id="ringDetail"></div>
+      </div>
+    </section>
+
+    <!-- Compliance Invariants -->
+    <section class="section" id="compliance">
+      <div class="section-head">
+        <h2 data-i18n="comp_h2">אינווריאנטים רגולטוריים שנאכפים ברמת מסד הנתונים</h2>
+        <p data-i18n="comp_sub">
+          חוקי ציות שאינם תלויים בממשק המשתמש — גם אם UI חיצוני או סוכן AI שולח בקשה שגויה, הקרנל חוסם אותה.
+        </p>
+      </div>
+      <div class="filter-row" id="invFilters"></div>
+      <div class="inv-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_id">מזהה</th>
+              <th data-i18n="th_cat">תחום</th>
+              <th data-i18n="th_rule">דרישת חוק / מפרט</th>
+              <th data-i18n="th_enf">אכיפה בקרנל</th>
+            </tr>
+          </thead>
+          <tbody id="invBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Quickstart & License -->
+    <section class="section" id="quickstart">
+      <div class="section-head">
+        <h2 data-i18n="quick_h2">הרצה מקומית תוך 60 שניות</h2>
+        <p data-i18n="quick_sub">
+          נדרשים Node.js 20+ ו-Docker (או PostgreSQL 16+). כולל 280 מיגרציות, 143 קבצי בדיקות וסקריפט יצירת נתוני דמה.
+        </p>
+      </div>
+      <div class="split-grid">
+        <div class="panel">
+          <h3 data-i18n="qs_title">פקודות התקנה והרצה</h3>
+          <pre class="code-pane">git clone https://github.com/assafch/il-erp-kernel.git
+cd il-erp-kernel
+docker compose up -d
+npm ci
+npm run db:migrate
+npm run typecheck
+
+# Start REST Gateway, MCP Server, or Worker
+npm run start:gateway
+npm run start:mcp
+npm run start:worker</pre>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="lic_title">רישיון AGPL-3.0 ושימוש מסחרי</h3>
+          <p data-i18n="lic_p1">
+            הפרויקט משוחרר תחת רישיון GNU AGPL-3.0: חופשי לשימוש, מחקר והרצה עצמית. הפעלת גרסה מותאמת כשירות SaaS מחייבת שיתוף הקוד תחת AGPL-3.0 או רכישת רישיון מסחרי.
+          </p>
+          <div class="disclaimer-box" data-i18n="disclaimer_text">
+            <strong>הבהרה משפטית:</strong> תוכנה זו מסופקת AS-IS בקוד פתוח ואינה רשומה כעת במרשם התוכנות של רשות המסים. שימוש לניהול ספרים מחייב עמידה בהוראות ניהול פנקסים והתייעצות עם רואה חשבון מוסמך.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>il-erp-kernel</strong> · Open-Source Headless Israeli ERP Kernel (AGPL-3.0)</div>
+      <div style="display: flex; gap: 1.2rem;">
+        <a href="https://github.com/assafch/il-erp-kernel" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/assafch/il-erp-kernel/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0 License</a>
+        <a href="https://github.com/assafch/il-erp-kernel/blob/main/DISCLAIMER.md" target="_blank" rel="noopener">Disclaimer</a>
+        <a href="https://github.com/assafch/il-erp-kernel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      he: {
+        nav_sim: 'סימולטור חי',
+        nav_arch: 'ארכיטקטורה',
+        nav_comp: 'אינווריאנטים',
+        nav_quick: 'התקנה ורישיון',
+        hero_eyebrow: 'AGPL-3.0 · 280 מיגרציות PostgreSQL · API + MCP-First',
+        hero_h1: 'קרנל ERP והנהלת חשבונות ישראלי בקוד פתוח',
+        hero_sub: 'בנו ממשקי UI וסוכני AI מעל ליבת PostgreSQL קשיחה שעומדת במפרטי רשות המסים 2026: מבנה אחיד 1.31, PCN874, חשבוניות ישראל (שע"מ v2), טופס 856 וחתימה אלקטרונית.',
+        cta_sim: 'נסו את הסימולטור החי',
+        cta_repo: 'צפייה בקוד ב-GitHub',
+        wb_title: 'סימולטור קרנל חי — הפקת מסמך, סאגת שע"מ ומבנה אחיד 1.31',
+        lbl_doctype: 'סוג מסמך (קוד רשות המסים)',
+        lbl_net: 'סכום לפני מע"מ (₪)',
+        lbl_vatid: 'ח.פ. / ע.מ. לקוח',
+        lbl_pay: 'אמצעי תשלום',
+        lbl_sign: 'מצב חתימה אלקטרונית',
+        btn_issue: 'הפק מסמך בקרנל (POST /v1/documents)',
+        sim_hint: 'טיפ: נסו סכום מעל 5,000 ₪ להפעלת הקצאת שע"מ, או בחרו "מזומן" במצב SECURE_ONLY לבדיקת חסימת סעיף 18ב(ד).',
+        kpi_num: 'מספר עוקב',
+        kpi_agorot: 'סה"כ באגורות (BIGINT)',
+        kpi_vat: 'מע"מ (18%)',
+        kpi_shaam: 'מספר הקצאה (שע"מ)',
+        tab_gl: 'פקודת יומן (Double-Entry GL)',
+        tab_131: 'מבנה אחיד 1.31',
+        tab_pcn: 'שורת PCN874',
+        tab_mcp: 'MCP Tool Call',
+        arch_h2: 'ארכיטקטורת 6 שכבות — מליבת ה-PostgreSQL ועד סוכני AI',
+        arch_sub: 'הקרנל מפריד פיזית בין טבלאות טיוטה לטבלאות קבועות מוגנות טריגרים, ואוכף בידוד לקוחות מלא באמצעות Row-Level Security.',
+        comp_h2: 'אינווריאנטים רגולטוריים שנאכפים ברמת מסד הנתונים',
+        comp_sub: 'חוקי ציות שאינם תלויים בממשק המשתמש — גם אם UI חיצוני או סוכן AI שולח בקשה שגויה, הקרנל חוסם אותה.',
+        th_id: 'מזהה',
+        th_cat: 'תחום',
+        th_rule: 'דרישת חוק / מפרט',
+        th_enf: 'אכיפה בקרנל',
+        quick_h2: 'הרצה מקומית תוך 60 שניות',
+        quick_sub: 'נדרשים Node.js 20+ ו-Docker (או PostgreSQL 16+). כולל 280 מיגרציות, 143 קבצי בדיקות וסקריפט יצירת נתוני דמה.',
+        qs_title: 'פקודות התקנה והרצה',
+        lic_title: 'רישיון AGPL-3.0 ושימוש מסחרי',
+        lic_p1: 'הפרויקט משוחרר תחת רישיון GNU AGPL-3.0: חופשי לשימוש, מחקר והרצה עצמית. הפעלת גרסה מותאמת כשירות SaaS מחייבת שיתוף הקוד תחת AGPL-3.0 או רכישת רישיון מסחרי.',
+        disclaimer_text: '<strong>הבהרה משפטית:</strong> תוכנה זו מסופקת AS-IS בקוד פתוח ואינה רשומה כעת במרשם התוכנות של רשות המסים. שימוש לניהול ספרים מחייב עמידה בהוראות ניהול פנקסים והתייעצות עם רואה חשבון מוסמך.'
+      },
+      en: {
+        nav_sim: 'Live Simulator',
+        nav_arch: 'Architecture',
+        nav_comp: 'Invariants',
+        nav_quick: 'Quickstart & License',
+        hero_eyebrow: 'AGPL-3.0 · 280 PostgreSQL Migrations · API + MCP-First',
+        hero_h1: 'Open-Source Headless Israeli ERP & Accounting Kernel',
+        hero_sub: 'Build custom UIs and AI agents over a strict PostgreSQL ledger engineered for 2026 Israeli Tax Authority specs: Open Format 1.31, PCN874, SHAAM Israel Invoices v2, Form 856, and PAdES e-signing.',
+        cta_sim: 'Try Live Simulator',
+        cta_repo: 'View Source on GitHub',
+        wb_title: 'Live Kernel Simulator — Document Issuance, SHAAM Saga & Open Format 1.31',
+        lbl_doctype: 'Document Type (ITA Code)',
+        lbl_net: 'Net Amount Before VAT (ILS)',
+        lbl_vatid: 'Customer Tax ID (HP / Osek)',
+        lbl_pay: 'Payment Method',
+        lbl_sign: 'Electronic Signature Mode',
+        btn_issue: 'Issue Document in Kernel (POST /v1/documents)',
+        sim_hint: 'Tip: Try an amount >= 5,000 ILS to trigger SHAAM allocation, or select Cash under SECURE_ONLY to trigger the Section 18B(d) Cash Guard.',
+        kpi_num: 'Gap-Free Sequence',
+        kpi_agorot: 'Total Agorot (BIGINT)',
+        kpi_vat: 'VAT (18%)',
+        kpi_shaam: 'SHAAM Allocation ID',
+        tab_gl: 'Double-Entry GL Posting',
+        tab_131: 'Open Format 1.31',
+        tab_pcn: 'PCN874 Line',
+        tab_mcp: 'MCP Tool Call',
+        arch_h2: '6-Layer Architecture — From PostgreSQL Core to AI Agents',
+        arch_sub: 'Physical separation between mutable drafts and trigger-locked permanent ledger tables, with strict multi-tenant Row-Level Security.',
+        comp_h2: 'Statutory Invariants Enforced at the Database Layer',
+        comp_sub: 'Compliance rules never depend on the client UI — malformed requests from external apps or AI agents are rejected by PostgreSQL and the kernel.',
+        th_id: 'ID',
+        th_cat: 'Domain',
+        th_rule: 'Statutory Requirement',
+        th_enf: 'Kernel Enforcement',
+        quick_h2: 'Run Locally in 60 Seconds',
+        quick_sub: 'Requires Node.js 20+ and Docker (or PostgreSQL 16+). Ships with 280 migrations, 143 Vitest suites, and a synthetic demo corpus generator.',
+        qs_title: 'Install & Start Commands',
+        lic_title: 'AGPL-3.0 & Commercial Licensing',
+        lic_p1: 'Licensed under GNU AGPL-3.0: free to study, self-host, and modify. Running a modified version as a hosted SaaS requires source disclosure under AGPL-3.0 or a commercial license.',
+        disclaimer_text: '<strong>Legal Disclaimer:</strong> This open-source software is provided AS-IS and is not currently registered with the Israel Tax Authority. Consult a licensed Israeli CPA before production bookkeeping use.'
+      }
+    };
+
+    const RINGS = [
+      {
+        id: 'ring1',
+        name_he: 'Ring 1 · ליבת הנה"ח ומבנה אחיד',
+        name_en: 'Ring 1 · Double-Entry Ledger & Open Format',
+        short_he: 'GL, BIGINT agorot, 1.31, PCN874',
+        short_en: 'GL, BIGINT agorot, 1.31, PCN874',
+        desc_he: 'הנהלת חשבונות כפולה קשיחה, הפרדה פיזית בין טיוטות לקובץ קבוע (נספח ה\'), מספור עוקב ללא חורים, יצוא מבנה אחיד 1.31 בקידוד ISO-8859-8-i ודוח מע"מ PCN874.',
+        desc_en: 'Strict double-entry GL, physical draft/permanent separation (Appendix E), gap-free series counters, ISO-8859-8-i Open Format 1.31 serializer, and PCN874 VAT generator.',
+        tags: ['BIGINT agorot', 'SELECT FOR UPDATE', 'Open Format 1.31', 'PCN874', 'ISO-8859-8-i']
+      },
+      {
+        id: 'ring2',
+        name_he: 'Ring 2 · שע"מ, ניכוי במקור ו-AP Inbox',
+        name_en: 'Ring 2 · SHAAM v2, Form 856 & AP Inbox',
+        short_he: 'חשבוניות ישראל, טופס 856/857, מערכת 1000',
+        short_en: 'Israel Invoices, Form 856/857, System 1000',
+        desc_he: 'סאגת הקצאת חשבוניות ישראל (שע"מ v2) עם נעילת רענון OAuth2 חד-פעמי, יצוא קובץ 856 (218 בתים, מהדורת 2026), טופס 857, מערכת 1000 וכספת קליטת חשבוניות ספקים.',
+        desc_en: 'SHAAM Israel Invoices API v2 allocation saga with locked single-use OAuth2 refresh rotation, 2026 Form 856 (218-byte), Form 857, System 1000, and AP Inbox worker.',
+        tags: ['SHAAM OAuth2 Lock', 'Form 856 (2026)', 'Form 857', 'System 1000', 'AP Inbox']
+      },
+      {
+        id: 'ring3',
+        name_he: 'Ring 3 · בנקים, מס"ב, שיקים ומט"ח',
+        name_en: 'Ring 3 · Treasury, MASAV, Cheques & FX',
+        short_he: 'התאמות בנקים, שערי יציג, קבצי מס"ב',
+        short_en: 'Bank recon, statutory FX, MASAV files',
+        desc_he: 'קריאת דפי בנק, מנוע הצעות התאמה אוטומטי, בניית קבצי מס"ב זיכוי וחיוב, פנקס שיקים, ושערוך מט"ח סטטוטורי לפי שערי בנק ישראל.',
+        desc_en: 'Bank statement parsers, automated reconciliation suggestions, MASAV credit/debit builders, cheque register, and statutory FX revaluation.',
+        tags: ['MASAV Builder', 'Bank Recon', 'Statutory FX', 'Cheque Register', 'Zero-PAN']
+      },
+      {
+        id: 'ring4',
+        name_he: 'Ring 4 · חבילות תפעול (מלאי, יבוא, רכוש, CRM)',
+        name_en: 'Ring 4 · Operations Packs (Stock, Import, Assets, CRM)',
+        short_he: 'תמחיר יבוא, מחסן רישוי, פחת וגבייה',
+        short_en: 'Landed cost, bonded warehouse, depreciation, CRM',
+        desc_he: 'מנוע עלויות מלאי, תיקי יבוא ותמחיר עלויות נחיתה (Landed Cost), מחסן רישוי, רכוש קבוע ופחת, תיקי גבייה ו-CRM — כולם נשלטים על ידי Pack Gates.',
+        desc_en: 'Inventory costing engine, import landed-cost & bonded warehouse workflows, fixed assets depreciation, and CRM/collections — modularly gated per tenant.',
+        tags: ['Inventory Costing', 'Landed Cost', 'Fixed Assets', 'CRM & Collections', 'Pack Gating']
+      },
+      {
+        id: 'layer5',
+        name_he: 'Layer 5 · REST Gateway, MCP Server ו-Console',
+        name_en: 'Layer 5 · REST Gateway, MCP Server & Console',
+        short_he: 'Zero-Trust UI, Webhooks, PAdES PDF',
+        short_en: 'Zero-Trust UI, Webhooks, PAdES PDF',
+        desc_he: 'שכבת HTTP/REST ושרת MCP מובנה לסוכני AI, הפקת PDF חתום (מקור/העתק/טיוטה), Webhooks חתומים עם הגנת SSRF וקונסול מפעיל ורו"ח.',
+        desc_en: 'REST API gateway, native Model Context Protocol (MCP) server for AI agents, PAdES PDF signing (Original/Copy/Draft), SSRF-safe webhooks, and built-in CPA console.',
+        tags: ['REST API', 'MCP Server', 'PAdES PDF', 'SSRF-Safe Webhooks', 'CPA Console']
+      },
+      {
+        id: 'layer6',
+        name_he: 'Layer 6 · אבטחת מידע, WebAuthn, RBAC ו-KMS',
+        name_en: 'Layer 6 · Enterprise Security, WebAuthn, RBAC & KMS',
+        short_he: 'RLS, SIEM, Break-Glass, ארכיון פרטיות',
+        short_en: 'RLS, SIEM, Break-Glass, Privacy Archive',
+        desc_he: 'הזדהות WebAuthn ו-OIDC, בקרת הרשאות RBAC, נעילת Break-Glass מתועדת, זרם אירועי SIEM, הצפנת Envelope KMS ואימות גיבויים רבעוניים בשני אתרים בישראל.',
+        desc_en: 'WebAuthn & OIDC identity, fine-grained RBAC, audited break-glass controls, SIEM event streaming, KMS envelope encryption, and quarterly Israel backup verification.',
+        tags: ['PostgreSQL RLS', 'WebAuthn / OIDC', 'RBAC', 'Envelope KMS', 'SIEM & Audit']
+      }
+    ];
+
+    const INVARIANTS = [
+      { id: 'C-01', cat: 'ledger', rule_he: 'איסור מוחלט על Floating-Point בחישובי כסף', rule_en: 'Zero IEEE-754 floats in accounting math', enf_he: 'BIGINT agorot (10⁻²) ו-micros (10⁻⁴) בלבד', enf_en: 'Strict BIGINT agorot (10⁻²) & micros (10⁻⁴)' },
+      { id: 'C-02', cat: 'ledger', rule_he: 'אי-מחיקה ואי-שינוי קובץ קבוע (נספח ה\')', rule_en: 'Append-only permanent records (Appendix E)', enf_he: 'טריגרים ב-PostgreSQL חוסמים DELETE/UPDATE', enf_en: 'PostgreSQL triggers block DELETE & UPDATE' },
+      { id: 'C-03', cat: 'ledger', rule_he: 'מספור עוקב ללא חורים (ללא PostgreSQL SEQUENCE)', rule_en: 'Gap-free statutory numbering (no SEQUENCE)', enf_he: 'SELECT ... FOR UPDATE על טבלת מונים + Idempotency-Key', enf_en: 'Row lock on document_series_counters + Idempotency-Key' },
+      { id: 'C-07', cat: 'shaam', rule_he: 'הקצאת חשבוניות ישראל (תקרת 5,000 ₪ ב-2026)', rule_en: 'SHAAM Israel Invoices allocation (5,000 ILS threshold)', enf_he: 'סאגת הקצאה לפני חיתום + נעילת OAuth2 Refresh', enf_en: 'Pre-seal allocation saga + locked OAuth2 refresh' },
+      { id: 'C-11', cat: 'esign', rule_he: 'מגן מזומן בסעיף 18ב(ד) למסמך ממוחשב', rule_en: 'Section 18B(d) Cash Guard for e-documents', enf_he: 'חסימת משלוח אלקטרוני במזומן/שיק במצב SECURE_ONLY', enf_en: 'Blocks electronic dispatch for cash/cheque in SECURE_ONLY' },
+      { id: 'C-12', cat: 'esign', rule_he: 'הדפסת "מקור" חד-פעמית בלבד ("העתק" להדפסות חוזרות)', rule_en: 'One-shot "Original" PDF; subsequent prints stamped "Copy"', enf_he: 'מעקב אטומי בקרנל + חותמת PAdES', enf_en: 'Atomic print-once state in kernel + PAdES signature' },
+      { id: 'C-16', cat: 'reports', rule_he: 'מבנה אחיד 1.31 (INI.TXT / BKMVDATA.TXT)', rule_en: 'Open Format 1.31 byte-level fixed-width export', enf_he: 'סריאלייזר ISO-8859-8-i + דגל ביטול C100 שדה 1228', enf_en: 'ISO-8859-8-i serializer + C100 cancel flag field 1228' },
+      { id: 'C-18', cat: 'reports', rule_he: 'דוח מע"מ PCN874 + שורת סיום פלט (*** סוף הפלט ***)', rule_en: 'PCN874 VAT report + mandatory 6 headers & end marker', enf_he: 'רשומות 60 בתים עם מספר הקצאה + מנוע דוחות סטטוטורי', enf_en: '60-byte records with allocation ID + statutory renderer' },
+      { id: 'C-24', cat: 'security', rule_he: 'גבול Zero-Trust מול ממשקי UI וסוכני AI', rule_en: 'Zero-Trust boundary for UIs and MCP AI agents', enf_he: 'הלקוח שולח כוונה (Intent) בלבד; הקרנל מחשב וחותם', enf_en: 'Clients send intents only; kernel computes, numbers & signs' },
+      { id: 'C-25', cat: 'security', rule_he: 'בידוד לקוחות וגיבוי רבעוני בשני אתרים בישראל (סעיף 25)', rule_en: 'Multi-tenant RLS & quarterly dual-site Israel backups', enf_he: 'Row-Level Security + מאמת גיבויים S3 SigV4', enf_en: 'PostgreSQL RLS + automated S3 SigV4 backup verifier' }
+    ];
+
+    let lang = 'he';
+    let seqCounter = 100;
+    let activeTab = 'gl';
+    let activeRing = 'ring1';
+    let activeInvCat = 'all';
+    let lastSim = null;
+
+    function fmtILS(agorot) {
+      const sign = agorot < 0n ? '-' : '';
+      const abs = agorot < 0n ? -agorot : agorot;
+      const shekels = (abs / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      const rem = (abs % 100n).toString().padStart(2, '0');
+      return `${sign}₪${shekels}.${rem}`;
+    }
+
+    function runSimulation(increment = true) {
+      const docType = document.getElementById('docType').value;
+      const netInput = parseFloat(document.getElementById('netAmount').value || '0');
+      const netAgorot = BigInt(Math.max(100, Math.round(netInput * 100)));
+      const customerVat = (document.getElementById('customerVat').value || '515999881').replace(/\D/g, '').padStart(9, '0').slice(0, 9);
+      const payMethod = document.getElementById('payMethod').value;
+      const signMode = document.getElementById('signMode').value;
+
+      const isReceiptOnly = docType === '400';
+      const isCredit = docType === '330';
+      const vatAgorot = isReceiptOnly ? 0n : (netAgorot * 18n + 50n) / 100n;
+      const totalAgorot = netAgorot + vatAgorot;
+
+      const cashGuardBlocked = signMode === 'SECURE_ONLY' && (payMethod === 'CASH' || payMethod === 'CHEQUE') && (docType === '320' || docType === '400');
+      const needsShaam = !isReceiptOnly && netAgorot >= 500000n;
+
+      if (!cashGuardBlocked && increment) seqCounter += 1;
+      const docNo = `INV-2026-${String(seqCounter).padStart(6, '0')}`;
+      const shaamId = needsShaam && !cashGuardBlocked ? `2026${String(73100 + seqCounter)}` : 'N/A';
+
+      lastSim = { docType, netAgorot, vatAgorot, totalAgorot, customerVat, payMethod, signMode, cashGuardBlocked, needsShaam, docNo, shaamId, isCredit, isReceiptOnly };
+      renderSim();
+    }
+
+    function renderSim() {
+      const s = lastSim;
+      const banner = document.getElementById('statusBanner');
+      if (s.cashGuardBlocked) {
+        banner.className = 'status-banner status-danger';
+        banner.textContent = lang === 'he'
+          ? '⛔ נחסם ע"י מגן מזומן (סעיף 18ב(ד)): אסור לשלוח קבלה/חשבונית-קבלה אלקטרונית בתשלום מזומן או שיק סחיר במצב SECURE_ONLY. עברו ל-CERTIFIED או להדפסה פיזית.'
+          : '⛔ Blocked by Section 18B(d) Cash Guard: Electronic dispatch for cash or negotiable check is forbidden under SECURE_ONLY mode. Switch to CERTIFIED signature or physical print.';
+      } else if (s.needsShaam) {
+        banner.className = 'status-banner status-warn';
+        banner.textContent = lang === 'he'
+          ? `✓ המסמך נחתם והוקצה בהצלחה — סכום מעל תקרת 5,000 ₪ (2026): התקבל מספר הקצאה ${s.shaamId} משע"מ.`
+          : `✓ Sealed & Allocated — Amount >= 5,000 ILS (2026 threshold): Received SHAAM allocation ID ${s.shaamId}.`;
+      } else {
+        banner.className = 'status-banner status-ok';
+        banner.textContent = lang === 'he'
+          ? '✓ המסמך ננעל, מוספר ברצף ללא חורים, נרשם ב-GL הכפול ונחתם דיגיטלית ("מקור").'
+          : '✓ Document locked, gap-free numbered, posted to double-entry GL, and digitally sealed ("Original").';
+      }
+
+      document.getElementById('kpiDocNo').textContent = s.cashGuardBlocked ? 'BLOCKED' : s.docNo;
+      document.getElementById('kpiAgorot').textContent = `${s.totalAgorot}n`;
+      document.getElementById('kpiVat').textContent = fmtILS(s.vatAgorot);
+      document.getElementById('kpiShaam').textContent = s.shaamId;
+
+      const out = document.getElementById('codeOutput');
+      if (activeTab === 'gl') {
+        if (s.cashGuardBlocked) {
+          out.textContent = `// HTTP 422 Unprocessable Entity\n{\n  "error": "ESIGN_CASH_GUARD_BLOCKED",\n  "invariant": "C-11 (Bookkeeping Directives s.18B(d))",\n  "payment_method": "${s.payMethod}",\n  "signature_mode": "${s.signMode}",\n  "ledger_mutated": false\n}`;
+        } else {
+          const sign = s.isCredit ? -1n : 1n;
+          const drAcc = s.isReceiptOnly ? '1010 Bank / Cash Clearing' : `1100 Customer AR (${s.customerVat})`;
+          const crAcc = s.isReceiptOnly ? `1100 Customer AR (${s.customerVat})` : '4000 Sales Revenue';
+          out.textContent = `-- Atomic PostgreSQL TX (SELECT ... FOR UPDATE on document_series_counters)\n-- Document: ${s.docNo} | Type: ${s.docType} | Balanced: SUM(DR) === SUM(CR)\n\nAccount                           | Debit (agorot) | Credit (agorot)\n----------------------------------+----------------+----------------\n${drAcc.padEnd(33)} | ${String(s.isCredit ? 0n : s.totalAgorot).padStart(14)} | ${String(s.isCredit ? s.totalAgorot : 0n).padStart(14)}\n${crAcc.padEnd(33)} | ${String(s.isCredit ? s.netAgorot : 0n).padStart(14)} | ${String(s.isCredit ? 0n : s.netAgorot).padStart(14)}${s.vatAgorot > 0n ? `\n${'2200 Output VAT (18%)'.padEnd(33)} | ${String(s.isCredit ? s.vatAgorot : 0n).padStart(14)} | ${String(s.isCredit ? 0n : s.vatAgorot).padStart(14)}` : ''}\n----------------------------------+----------------+----------------\nCHECK (sum_debit = sum_credit)    | ${String(s.totalAgorot).padStart(14)} | ${String(s.totalAgorot).padStart(14)}  [OK]`;
+        }
+      } else if (activeTab === 'of131') {
+        const netPad = String(s.netAgorot).padStart(15, '0');
+        const vatPad = String(s.vatAgorot).padStart(15, '0');
+        const totPad = String(s.totalAgorot).padStart(15, '0');
+        out.textContent = `# Open Format 1.31 (BKMVDATA.TXT · ISO-8859-8-i fixed-width preview)\nC100000000001515000001${s.docType}${s.docNo.padEnd(20)}20261216${s.customerVat}+${netPad}+${vatPad}+${totPad}0\nD110000000002515000001${s.docType}${s.docNo.padEnd(20)}0001000000001000+${netPad}1800\nB1000000000035150000010000000001202612161100           +${totPad}ILS\n*** END OF RECORD PREVIEW ***`;
+      } else if (activeTab === 'pcn874') {
+        const txCode = s.isCredit ? 'S1' : (s.netAgorot >= 500000n ? 'S1' : 'L1');
+        const alloc = (s.shaamId === 'N/A' ? '000000000' : s.shaamId).slice(-9).padStart(9, '0');
+        const netShekels = String(s.netAgorot / 100n).padStart(9, '0');
+        const vatShekels = String(s.vatAgorot / 100n).padStart(9, '0');
+        out.textContent = `# PCN874 Monthly VAT Record (60 bytes · cols 52-60 = 9-digit SHAAM allocation)\nO515000001202612120261216+${netShekels}+${vatShekels}000000001\n${txCode}${s.customerVat}202612160000${String(seqCounter).padStart(5, '0')}+${netShekels}+${vatShekels}${alloc}\nX515000001`;
+      } else {
+        out.textContent = `// MCP Tool Request (from Claude Code / AI Agent — Zero-Trust Intent Only)\n{\n  "tool": "kernel_issue_document",\n  "arguments": {\n    "idempotency_key": "req_2026_12_16_${seqCounter}",\n    "doc_type": "${s.docType}",\n    "customer_tax_id": "${s.customerVat}",\n    "lines": [{ "sku": "CONSULT-01", "qty": 1, "unit_price_agorot": "${s.netAgorot}" }],\n    "payment_method": "${s.payMethod}",\n    "signature_mode": "${s.signMode}"\n  }\n}\n// Notice: Client NEVER sends VAT, totals, or document number.`;
+      }
+    }
+
+    function renderRings() {
+      const list = document.getElementById('ringList');
+      list.innerHTML = RINGS.map(r => `
+        <button type="button" class="ring-btn ${r.id === activeRing ? 'active' : ''}" data-ring="${r.id}">
+          <strong>${lang === 'he' ? r.name_he : r.name_en}</strong>
+          <span>${lang === 'he' ? r.short_he : r.short_en}</span>
+        </button>
+      `).join('');
+      list.querySelectorAll('.ring-btn').forEach(btn => {
+        btn.addEventListener('click', () => { activeRing = btn.dataset.ring; renderRings(); });
+      });
+
+      const cur = RINGS.find(r => r.id === activeRing);
+      document.getElementById('ringDetail').innerHTML = `
+        <h3>${lang === 'he' ? cur.name_he : cur.name_en}</h3>
+        <p>${lang === 'he' ? cur.desc_he : cur.desc_en}</p>
+        <div class="pill-row">${cur.tags.map(t => `<span class="pill">${t}</span>`).join('')}</div>
+      `;
+    }
+
+    function renderInvariants() {
+      const cats = [
+        { id: 'all', he: 'הכל', en: 'All' },
+        { id: 'ledger', he: 'ליבה ו-GL', en: 'Ledger & GL' },
+        { id: 'shaam', he: 'שע"מ', en: 'SHAAM' },
+        { id: 'esign', he: 'חתימה אלקטרונית', en: 'E-Sign' },
+        { id: 'reports', he: 'דוחות 1.31 / PCN874', en: '1.31 / PCN874' },
+        { id: 'security', he: 'אבטחה ו-RLS', en: 'Security & RLS' }
+      ];
+      const fRow = document.getElementById('invFilters');
+      fRow.innerHTML = cats.map(c => `
+        <button type="button" class="btn ${c.id === activeInvCat ? 'btn-primary' : ''}" data-cat="${c.id}">
+          ${lang === 'he' ? c.he : c.en}
+        </button>
+      `).join('');
+      fRow.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => { activeInvCat = b.dataset.cat; renderInvariants(); });
+      });
+
+      const filtered = activeInvCat === 'all' ? INVARIANTS : INVARIANTS.filter(i => i.cat === activeInvCat);
+      document.getElementById('invBody').innerHTML = filtered.map(i => `
+        <tr>
+          <td class="inv-id">${i.id}</td>
+          <td>${i.cat}</td>
+          <td>${lang === 'he' ? i.rule_he : i.rule_en}</td>
+          <td>${lang === 'he' ? i.enf_he : i.enf_en}</td>
+        </tr>
+      `).join('');
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = lang === 'he' ? 'EN' : 'עברית';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+      });
+      renderRings();
+      renderInvariants();
+      if (lastSim) renderSim();
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      lang = lang === 'he' ? 'en' : 'he';
+      applyLang();
+    });
+
+    document.getElementById('simForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runSimulation(true);
+    });
+    ['docType', 'netAmount', 'customerVat', 'payMethod', 'signMode'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => runSimulation(false));
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.tab;
+        renderSim();
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
+
+    applyLang();
+    runSimulation(true);
+  </script>
+</body>
+</html>

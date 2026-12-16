@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0b1320"/>
+  <rect x="48" y="48" width="1104" height="534" rx="20" fill="#111c2e" stroke="#1e3a4c" stroke-width="2"/>
+  <rect x="88" y="92" width="210" height="36" rx="18" fill="#0d6e6e"/>
+  <text x="193" y="116" fill="#ecfdf5" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" text-anchor="middle">AGPL-3.0 · OPEN SOURCE</text>
+  <text x="88" y="218" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="800" letter-spacing="-2">il-erp-kernel</text>
+  <text x="88" y="282" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="500">Headless Israeli ERP &amp; Double-Entry Accounting Kernel</text>
+  <text x="88" y="330" fill="#5eead4" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">API + MCP-First · PostgreSQL RLS · Zero Floats (BIGINT Agorot)</text>
+  <g transform="translate(88, 390)">
+    <rect width="235" height="96" rx="12" fill="#0b1320" stroke="#1e293b"/>
+    <text x="20" y="38" fill="#5eead4" font-family="monospace" font-size="18" font-weight="700">Open Format 1.31</text>
+    <text x="20" y="68" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="16">INI.TXT · BKMVDATA</text>
+  </g>
+  <g transform="translate(343, 390)">
+    <rect width="235" height="96" rx="12" fill="#0b1320" stroke="#1e293b"/>
+    <text x="20" y="38" fill="#5eead4" font-family="monospace" font-size="18" font-weight="700">SHAAM v2 &amp; PCN874</text>
+    <text x="20" y="68" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="16">2026 Allocation Saga</text>
+  </g>
+  <g transform="translate(598, 390)">
+    <rect width="235" height="96" rx="12" fill="#0b1320" stroke="#1e293b"/>
+    <text x="20" y="38" fill="#5eead4" font-family="monospace" font-size="18" font-weight="700">280 Migrations</text>
+    <text x="20" y="68" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="16">143 Test Suites · PAdES</text>
+  </g>
+  <g transform="translate(853, 390)">
+    <rect width="259" height="96" rx="12" fill="#0b1320" stroke="#1e293b"/>
+    <text x="20" y="38" fill="#5eead4" font-family="monospace" font-size="18" font-weight="700">Zero-Trust AI UI</text>
+    <text x="20" y="68" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="16">REST + MCP Server</text>
+  </g>
+  <text x="88" y="542" fill="#64748b" font-family="monospace" font-size="18">https://assafch.github.io/il-erp-kernel/</text>
+</svg>

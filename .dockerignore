@@ -1,0 +1,13 @@
+.git
+.gitignore
+.pgdata
+node_modules
+coverage
+dist
+local-oracle
+research
+tests
+docs
+*.log
+.env
+.env.*

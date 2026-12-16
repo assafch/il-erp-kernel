@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://assafch.github.io/il-erp-kernel/sitemap.xml
